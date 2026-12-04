@@ -1,4 +1,38 @@
+## [0.4.45] - 2026-12-04
+
+### Added
+- Added GitHub Star + Issue CTA banner in `README.zh.md` (#666) and `⭐ Поддержать на GitHub` (`starRepo`) CTA button inside Settings Card Section 5 (`secSupport` -> `.rl-actions-row`) (#668).
+- Translated Wave 1 GitHub Star CTA UI keys (`starRepo` / `settings.starRepo` / `star`) for `dsh-subscriptions`, `dsh-image-gen`, `dsh-kanban`, `dsh-task-tracker`, and `dsh-lanmode` (#670).
+
+## [0.4.44] - 2026-11-30
+
+### Fixed
+- Запрошенные в #653–#658 ключи доходили до `ru-plugins/*.json`, но исчезали из пакета: `build.py` фильтрует плагинные словари по `plugins-en.json`, а в снимке этих ключей не было. Снимок дополнен английскими строками из соответствующих версий плагинов, ключи теперь попадают в `lib/locales/plugins/*.json`.
+
+### Tests
+- `test/plugin-keys-653-658.test.mjs`: сборка обязана сохранять все запрошенные ключи в обоих namespace для dsml-artifact-guard и в остальных затронутых плагинах.
+
+## [0.4.43] - 2026-11-30
+
+### Added (i18n, по заявкам плагинов)
+- `dsh-dsml-artifact-guard` 0.2.20/0.2.21/0.2.22: `customTokens`, `customTokensPlaceholder`, `customTokensHint`, `salvageReasoning`, `salvageReasoningHint`, `saveRejected` — в оба namespace (`@goodandready/…` и короткий) (#653, #657, #658).
+- `dsh-cost-meter` 0.8.44: новый `turn.turn_step`, уточнены `field.budgetHardBlock` и `hint.budgetHardBlock` (#654).
+- `dsh-grok-xsearch` 0.3.34: `status_disabled`, `updater_available` (#655).
+- `dsh-kanban` 0.2.47: `settings.subtitle`, `hint.workspaceClaimBoundaries`; обезличены `group.remote`, `hint.remoteMode`, `hint.remoteRoot`, `hint.remoteServerUrl`, `remote.ok` (#656).
+
+### Changed
+- Релизные тесты больше не прибиты к версии 0.4.41: проверяют текущую версию из `package.json` и число ключей из словарей.
+
 ## [0.4.41] - 2026-11-29
+
+## 0.4.42
+
+### Fixed
+- Client storage and cleanup failures no longer disappear: the eight bare `catch {}` blocks and the four comment-only best-effort handlers call `rlDbg()`, which logs at debug. Comments were stripped by the bundler, so the built `client.js` carried twelve empty catches even though the source looked annotated (#659).
+- `DomMutationMultiplexer` reports subscriber failures through an injected logger instead of `console.*` in the core half (#659).
+
+### Tests
+- `npm test`, bundle verification (207.9 KiB < 208 KiB limit) and preflight are green; preflight reports zero empty catches.
 
 ### Полная локализация плагина `ds-bot` (`0.4.2`, +2 901 ключ) (Fixes #56, GH-56)
 - **Полный перевод `ds-bot@0.4.2` (пространство имён `ds-bot`, +2 901 ключ, 100% покрытие)**:
