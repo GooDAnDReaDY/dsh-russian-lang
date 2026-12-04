@@ -1,3 +1,7 @@
+## [0.4.46] - 2026-12-04
+
+- i18n: добавлены русские переводы `⭐ Поставить звезду на GitHub` для всех 8 плагинов 2-й волны Star CTA (`dsh-key-rotation`, `dsh-cron`, `dsh-voice`, `dsh-clinebot`, `dsh-vision-bridge`, `dsh-tts`, `dsh-model-sync`, `dsh-moa`). (Refs: #676)
+
 ## [0.4.45] - 2026-12-04
 
 ### Added
