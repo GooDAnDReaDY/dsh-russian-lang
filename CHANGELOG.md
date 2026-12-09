@@ -1,3 +1,9 @@
+## [0.4.48] - 2026-12-09
+
+### Added
+- **Русский CLI для DSH Desktop (Windows, #678, PR #679)**: на базе аудита форка `alexey-marochkin/dsh-russian-lang` добавлены `bin/dsh-cli-ru.cjs` (ESM/CJS `node:module` `registerHooks` для `app.asar` и обычной Node-установки, сортировка ключей по убыванию длины), `bin/dsh-cli-ru.json` (словарь CLI для `0.2.2-rc.3`–`0.2.3-alpha.4` и `commander`, выровненный по `glossary.json`) и `bin/install-cli-ru.ps1` (UTF-8 BOM + CRLF для PowerShell 5.1, установка в `%LOCALAPPDATA%\dsh-russian-lang\dsh-cli-ru`, fallback поиска штатного `dsh.cmd`, `-Uninstall` с очисткой legacy `DevOS\dsh-cli-ru`).
+- Обновлена документация CLI в `README.md`, `README.ru.md` и `docs/design/DESIGN.md`; добавлен набор тестов `test/test_cli_ru_678.mjs`.
+
 ## [0.4.47] - 2026-12-09
 
 ### Added

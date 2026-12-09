@@ -5,7 +5,7 @@
 <h3>Полная русская локализация, умная типографика и исправление раскладки клавиатуры для DeepSeek Harness</h3>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@goodandready/dsh-russian-lang"><img src="https://img.shields.io/badge/npm-v0.4.47-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@goodandready/dsh-russian-lang"><img src="https://img.shields.io/badge/npm-v0.4.48-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg?style=for-the-badge&color=10b981&labelColor=064e3b" alt="license"></a>
   <a href="https://github.com/topics/dsh-plugin"><img src="https://img.shields.io/badge/DSH-Plugin-8b5cf6.svg?style=for-the-badge&labelColor=2e1065" alt="DSH Plugin"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node-22%2B-f59e0b.svg?style=for-the-badge&labelColor=451a03" alt="Node version"></a>
@@ -178,6 +178,25 @@ dsh plugin --profile web add @goodandready/dsh-russian-lang
 После установки откройте веб-интерфейс, перейдите в **Настройки → Общие → Язык**, выберите **«Русский»** и обновите страницу.
 
 ---
+
+## 💻 Русский CLI для DSH Desktop (Windows)
+
+Перевод CLI подключается отдельно от веб-интерфейса. Выполните в PowerShell (из корня установленного пакета `@goodandready/dsh-russian-lang` или клонированного репозитория):
+
+```powershell
+.\bin\install-cli-ru.ps1
+```
+
+Установщик создаёт обёртку `dsh.cmd` в `%LOCALAPPDATA%\dsh-russian-lang\dsh-cli-ru` и добавляет её в пользовательский `PATH` перед штатной командой. Откройте новый терминал и проверьте:
+
+```powershell
+dsh --help
+dsh web --help
+```
+
+- Перевод охватывает справку (`--help`), описания команд/параметров, примеры и диагностические сообщения DSH CLI (`0.2.2-rc.3`–`0.2.3-alpha.4`). Имена флагов, команд и аргументов сохраняют штатное написание.
+- После обновления DSH Desktop новые непереведённые фразы могут отображаться по-английски.
+- Для возврата штатной команды в `PATH` выполните `.\bin\install-cli-ru.ps1 -Uninstall` и откройте новый терминал.
 
 ## ⚙️ Параметры конфигурации (`settings.yaml` / профиль Cordis)
 
