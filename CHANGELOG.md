@@ -1,3 +1,10 @@
+## [0.4.47] - 2026-12-09
+
+### Added
+- **DSH `v0.2.3-alpha.4` core support (+498 keys)**: переведены новые пространства имён (`connectors`, `cuaActions`, `desktopOffice`, `environment`, `read-aloud`, `sessionAutoResume`) и пополнены существующие разделы ядра (`forgePanel` +103, `voice-input` +28, `conversation` +18, `trajectory` +13, `cuaPermissions` +13, `chat` +12, `settings` +11, `pluginManager` +10, `workspace` +7, `liveshare` +6, `pluginRecommendations` +6, `settings.models` +4, `settings.subagent` +3, `sessionPanel` +2, `stats` +1). Итого ядро: 5 135 ключей (89 пространств имён).
+- **Updated ecosystem plugins (+932 EN / +934 RU keys across 48 bumped plugin versions in inventory)**: добавлены полные переводы для `settings.ourFreeModel` `3.0.1` (+347), `settings.pluginConsole` `0.5.124` (+149), `dsh-config-manager` `0.13.0` (`config-manager` +86, `config-manager-sync` +59), `dsh-skill-hub` `0.3.40` (+142), `dsh-market` `1.87.1` (+38), `dsh-context` `0.92.0` (+28), `settings.commandcode` / `panel.commandcode` `0.19.10` (+35), `dsh-key-rotation` `0.8.100` (+19), `agency` `1.4.5` (+8), `dsh-cron` `0.3.55` (+7), `ego-browser` `0.16.0` (+4), `dsh-vision-bridge` `0.6.27` (+3), `skills-manager` `1.5.8` (+3), `@goodandready/dsh-agent-loop-guard` `0.3.7` (+2, включая алиас), `dsh-cost-meter` `0.8.45` (+2), `dsh-context-lens` `0.1.38` (+1). Итого в каталоге: 24 817 ключей UI (184 пространства имён, 92 поддерживаемых плагина, 100% покрытие).
+- Обновлён hero-баннер `docs/media/banner.jpg` под `DSH v0.2.3-alpha.4` и 24 817 ключей UI.
+
 ## [0.4.46] - 2026-12-04
 
 - i18n: добавлены русские переводы `⭐ Поставить звезду на GitHub` для всех 8 плагинов 2-й волны Star CTA (`dsh-key-rotation`, `dsh-cron`, `dsh-voice`, `dsh-clinebot`, `dsh-vision-bridge`, `dsh-tts`, `dsh-model-sync`, `dsh-moa`). (Refs: #676)
