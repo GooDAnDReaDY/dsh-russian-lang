@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DSH-v0.2.3--alpha.4%2B-blue.svg?style=for-the-badge&labelColor=1e1b4b" alt="DSH v0.2.3-alpha.4+">
+  <img src="https://img.shields.io/badge/DSH-v0.3.0--alpha.1%2B-blue.svg?style=for-the-badge&labelColor=1e1b4b" alt="DSH v0.3.0-alpha.1+">
   <img src="https://img.shields.io/badge/覆盖率-100%25-10b981.svg?style=for-the-badge&labelColor=064e3b" alt="100% 覆盖率">
-  <img src="https://img.shields.io/badge/UI词条-24817-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="24817 词条">
+  <img src="https://img.shields.io/badge/UI词条-25617-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="25617 词条">
   <img src="https://img.shields.io/badge/生态插件-92+-0ea5e9.svg?style=for-the-badge&labelColor=082f49" alt="92+ 插件">
 </p>
 
@@ -53,7 +53,7 @@
 
 ## 环境要求 (Requirements)
 
-- **DeepSeek Harness (DSH)**: `0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0`
+- **DeepSeek Harness (DSH)**: `0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.4.0`
 - **Node.js**: `>= 22.0.0`
 - **支持浏览器**: Chromium 110+, Firefox 115+, Safari 16+
 

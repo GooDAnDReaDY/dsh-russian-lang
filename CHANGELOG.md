@@ -1,3 +1,12 @@
+## [0.4.51] - 2026-12-12
+
+### Added
+- **Полная поддержка и локализация DSH `v0.3.0-alpha.1` (Gitea #688, PR #689)**:
+  - Переведены **8 новых пространств имён ядра** (`appCast`, `execHost`, `inspectorLauncher`, `inspectorSettings`, `remoteDevices`, `sidebarSourcePreview`, `slotInspector`, `timeline`) и добавлены переводы всех новых/обновлённых ключей в `approval`, `connectors`, `cuaPermissions`, `deepseekChatImport`, `forgePanel` (плейсхолдеры `{forge}`/`{noun}`), `inspectorPanel`, `job`, `open-in-app`, `reference`, `remoteConnection`, `schedule.catalog`, `schedule.manager`, `sessionPanel`, `settings.agentPreset`, `settings.models`, `sidebarImage`, `sidebarPdf`, `sidebarTerminal`, `subagent`, `conversation`, `deliverables`, `liveshare`, `pluginManager`, `pluginMarket`, `settings.*` (`ru/26-030a1-new.json`, итого `5 935` ключей ядра / `25 617` ключей UI при сохранении совместимости с `0.2.x`).
+  - Исправлены ошибки машинного перевода и нарушения глоссария во встроенных `ru`-словарях `0.3.0-alpha.1` (`schedule.catalog`/`schedule.manager`: `Солнце` → `Вс`, `второй` → `сек.`, `Срок оплаты сейчас` → `Сейчас`, `по адресу {time}` → `в {time}`; `timeline`: `Требует внимания` → `Ответ получен, состояние не изменилось`; `рабочее пространство`/`сеанс` → `рабочая область`/`сессия`).
+  - Расширены `engines.dsh`, `dsh.compatibility.dsh` и `@deepseek-ai/dsh-*` до `<0.4.0`, `peerDependencies` под `cordis` `4.2.x`, `schemastery` `3.20.x` и `react` `^18.2.0 || ^19.0.0`, добавлен `dshReleases["0.3.0-alpha.1"] = "compatible"`.
+  - Проверена runtime-совместимость с `@deepseek-ai/dsh-app-boot@0.3.0-alpha.1`, `cordis@4.2.0-alpha.4`, `schemastery@3.20.0-alpha.4`, `webServer` и React 19; обновлён баннер `docs/media/banner.jpg` (`DSH v0.3.0-ALPHA.1 · 25 617 КЛЮЧЕЙ`), улучшен `extract-dicts.py` и добавлен тест `test/test_dsh_030a1.mjs`.
+
 ## [0.4.50] - 2026-12-11
 
 ### Fixed

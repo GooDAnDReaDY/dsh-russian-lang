@@ -5,16 +5,16 @@
 <h3>Полная русская локализация, умная типографика и исправление раскладки клавиатуры для DeepSeek Harness</h3>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@goodandready/dsh-russian-lang"><img src="https://img.shields.io/badge/npm-v0.4.50-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@goodandready/dsh-russian-lang"><img src="https://img.shields.io/badge/npm-v0.4.51-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg?style=for-the-badge&color=10b981&labelColor=064e3b" alt="license"></a>
   <a href="https://github.com/topics/dsh-plugin"><img src="https://img.shields.io/badge/DSH-Plugin-8b5cf6.svg?style=for-the-badge&labelColor=2e1065" alt="DSH Plugin"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node-22%2B-f59e0b.svg?style=for-the-badge&labelColor=451a03" alt="Node version"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DSH-v0.2.3--alpha.4%2B-blue.svg?style=for-the-badge&labelColor=1e1b4b" alt="DSH v0.2.3-alpha.4+">
+  <img src="https://img.shields.io/badge/DSH-v0.3.0--alpha.1%2B-blue.svg?style=for-the-badge&labelColor=1e1b4b" alt="DSH v0.3.0-alpha.1+">
   <img src="https://img.shields.io/badge/Покрытие-100%25-10b981.svg?style=for-the-badge&labelColor=064e3b" alt="Покрытие 100%">
-  <img src="https://img.shields.io/badge/Ключей_UI-24817-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="24817 ключей">
+  <img src="https://img.shields.io/badge/Ключей_UI-25617-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="25617 ключей">
   <img src="https://img.shields.io/badge/Ручная_вычитка-100%25-0ea5e9.svg?style=for-the-badge&labelColor=082f49" alt="100% ручная вычитка">
 </p>
 
@@ -165,7 +165,7 @@ graph LR
 
 ## Requirements
 
-- **DeepSeek Harness (DSH)**: `0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0`
+- **DeepSeek Harness (DSH)**: `0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.4.0`
 - **Node.js**: `>= 22.0.0`
 - **Браузеры**: Chromium 110+, Firefox 115+, Safari 16+
 
