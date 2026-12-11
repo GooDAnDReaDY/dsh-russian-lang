@@ -1,3 +1,10 @@
+## [0.4.49] - 2026-12-11
+
+### Fixed
+- **`@goodandready/dsh-shadow-auditor` (GH-58, Gitea #682, PR #683)**: переведены 47 ключей с непереведённым китайским текстом в `ru-plugins/39-shadow-auditor.json` (`dsh-shadow-auditor`), включая `subtitle` (`Антиутечка ключей · перехват опасных команд · шлюз расхождений кода`, устранена смешанная DOM-строка `密钥防泄漏、高危Команда拦截与代码差异网关`), `title`, `enableSast*`, `sec.*`, `headerShield*`, `secretBlockCritical*`, `shellGuard.*`, `shield.*` и др.
+- Восстановлены оригинальные 76 английских строк `dictionaries.en` в `plugins-en.json['dsh-shadow-auditor']`.
+- Добавлена защита `lint_no_cjk` в `tools/lint_translations.py` и регрессионный тест `test/test_shadow_auditor_gh58.mjs`.
+
 ## [0.4.48] - 2026-12-09
 
 ### Added
