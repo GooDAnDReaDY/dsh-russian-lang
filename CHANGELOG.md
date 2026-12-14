@@ -1,3 +1,11 @@
+## [0.4.54] - 2026-12-14
+
+### Added & Updated
+- **Локализация и совместимость с DSH `v0.3.0-rc.2` и обновлёнными плагинами экосистемы (Gitea #696, PR #697)**:
+  - **Ядро `v0.3.0-rc.2`**: переведены 11 новых ключей и актуализированы строки в `cuaPermissions` (`ru/22-cua-permissions.json`, итого `5 946` ключей ядра), добавлена отметка `dshReleases["0.3.0-rc.2"] = "compatible"` в `package.json`.
+  - **Обновлённые плагины**: переведены и актуализированы `dsh-subscriptions` (`0.9.17`, +142 ключа из lazy-чанка `client.en.js`), `panel.commandcode` & `settings.commandcode` (`0.20.2`, +123 ключа и обновления), `dsh-image-gen` (`0.12.47`, +95 ключей), `dsh-tts` (`0.4.49`, +71 ключ), `dsh-voice` (`0.10.6`, +55 ключей), `settings.subagentDirector` (`0.11.0`, +49 ключей), `dsh-goal` (`0.2.51`, +45 ключей), `settings.ourFreeModel` (`3.1.0`, +31 ключ), `dsh-context` (`0.95.0`, +30 ключей и обновления ленты контекста), `dsh-market` (`1.88.2`, +13 ключей и обновления), `dsh-usage-guard` (`0.1.22`, +2 ключа), `dsh-skill-hub` (`0.3.41`, `{max}`/`{count}` фиксы), `ego-browser` (`0.17.1`, `sectionNav`), а также изменения EN-строк в `dsh-cost-meter`, `betterSidebar`, `@goodandready/dsh-dsml-artifact-guard`, `settings.opencode`, `settings.pluginConsole`, `skills-manager` и `dsh-kanban`.
+  - **Метрики, бейджи и баннер**: `supported-inventory.json` обновлён под актуальные версии 51 пакета в профиле `web` (`27 714` ключей UI, `195` пространств имён, `100%` покрытие), обновлены бейджи в `README.md`/`README.ru.md`/`README.zh.md` (`DSH-v0.3.0--rc.2+`, `27714`, `npm-v0.4.54`) и баннер `media/banner.jpg` (`DSH v0.3.0-RC.2 · 27 714 КЛЮЧЕЙ`).
+
 ## 0.4.53 (2026-12-14)
 
 - Fix: `engines.dsh` ? ??? DSH peer-????????? ???????? ????? arm `>=0.3.0-alpha.1 <0.4.0-0`; ????????? ?? DSH 0.3.0-rc.2 ?????? ?? ??????? ?? ????????????????? ??????????.
