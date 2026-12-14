@@ -1,3 +1,8 @@
+## 0.4.52 (2026-12-14)
+
+- Fix: баннер перенесён из `docs/media/banner.jpg` в `media/banner.jpg`; ссылки в README.md/README.ru.md обновлены, `docs/` целиком исключён из публичного GitHub-дерева (`scripts/publish-github.sh`, `docs/design/DESIGN.md`) (#692).
+- Docs: в `index.md` зафиксировано, что `upstream/core-en.json` и `upstream/report.md` — версионируемые снимки ядра, обновляются штатным report и коммитятся; снимок соответствует DSH v0.3.0-alpha.1 (#693).
+
 ## [0.4.51] - 2026-12-12
 
 ### Added
