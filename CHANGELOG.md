@@ -1,3 +1,11 @@
+## [0.4.55] - 2026-12-18
+
+### Added & Updated
+- **Локализация и совместимость с DSH `v0.3.0-rc.4` и 32 обновлёнными плагинами экосистемы (Gitea #705, PR #706)**:
+  - **Ядро `v0.3.0-rc.4`**: переведены 15 новых ключей (`cuaPermissions` +13 онбординг первого запуска, `approval.rejectCountdown`, `question.wait.rejectCountdown`; итого `5 961` ключей ядра), добавлено `dshReleases["0.3.0-rc.4"] = "compatible"`.
+  - **Обновлённые плагины**: переведены и актуализированы `betterSidebar` (`0.35.1`, +679 ключей: Clues, Timeline, selection actions, floating windows), `config-manager-sync` (`0.17.0`, +415 ключей: Sync 2.0, ledger, undo, conflicts), `config-manager` (+116), `settings.pluginConsole` (`0.5.134`, +90 ключей: tool governance & todos), `config-manager-market` (+77), `ego-browser` (`0.17.3`, +39), `config-manager-recovery` (+33), `dsh-usage-stats` (`0.7.1`, +23 звуки сессий), `dsh-goal` (`0.2.52`, +19), `dsh-image-gen` (`0.12.48`, +15), `settings.commandcode` (`0.21.4`, +15 и +13 обновлённых), `settings.opencode` (`0.5.52`, +12), `dsh-context` (`0.97.0`, +7), `dsh-session-control` (`0.2.17`, +7), `@goodandready/dsh-agent-loop-guard` (`0.3.10`, +7), `config-manager-history` (+5), `dsh-subscriptions` (`0.9.24`, +5), `dsh-skill-explorer` (`0.4.31`, +3), `agency` (`1.6.0`, +2), `config-manager-chat` (+2), `dsh-cron` (`0.3.61`, +2), `dsh-market` (`1.88.5`, +2 и фикс плейсхолдера `filterCategory`), `@goodandready/dsh-plugin-notify` (`0.4.15`, +1).
+  - **Метрики, бейджи и баннер**: `supported-inventory.json` обновлён под актуальные версии всех 32 обновлённых плагинов (`29 307` ключей UI, `195` пространств имён, `100%` покрытие), обновлены бейджи в `README.md`/`README.ru.md`/`README.zh.md` (`DSH-v0.3.0--rc.4+`, `29307`, `npm-v0.4.55`) и баннер `media/banner.jpg` (`DSH v0.3.0-RC.4 · 29 307 КЛЮЧЕЙ`).
+
 ## [0.4.54] - 2026-12-14
 
 ### Added & Updated

@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DSH-v0.3.0--rc.2%2B-blue.svg?style=for-the-badge&labelColor=1e1b4b" alt="DSH v0.3.0-rc.2+">
+  <img src="https://img.shields.io/badge/DSH-v0.3.0--rc.4%2B-blue.svg?style=for-the-badge&labelColor=1e1b4b" alt="DSH v0.3.0-rc.4+">
   <img src="https://img.shields.io/badge/覆盖率-100%25-10b981.svg?style=for-the-badge&labelColor=064e3b" alt="100% 覆盖率">
-  <img src="https://img.shields.io/badge/UI词条-27714-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="27714 词条">
+  <img src="https://img.shields.io/badge/UI词条-29307-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="29307 词条">
   <img src="https://img.shields.io/badge/生态插件-92+-0ea5e9.svg?style=for-the-badge&labelColor=082f49" alt="92+ 插件">
 </p>
 
