@@ -1,3 +1,7 @@
+## 0.4.56 (2026-12-19)
+
+- Hygiene (#708): replaced 75 silent error-suppression sites with debug/noteSuppressed logging in client template/server modules and rebuilt client.
+
 ## [0.4.55] - 2026-12-18
 
 ### Added & Updated
