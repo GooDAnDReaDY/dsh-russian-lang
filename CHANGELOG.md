@@ -1,3 +1,14 @@
+## [0.4.57] - 2026-12-22
+
+### Added & Updated
+- **Локализация после обновления 41 плагина экосистемы (Gitea #711, PR #712)**:
+  - `betterSidebar` (`0.36.0`, +51, ~6): инструменты измерения пикселей, язык сообщений коммитов, живой режим Markdown, переустановка официального плагина бокового чата, автосворачивание.
+  - `dsh-context` (`0.99.0`, +43): файловая активность команды (`fleet.files.*`) и график добавленного контекста (`fleet.increment.*`).
+  - `dsh-market` (`1.88.8`, +43): предпросмотр совместимости перед обновлением DSH (`hostPreview.*`), выбор версии/тега, просмотр изображений.
+  - `settings.pluginConsole` (`0.5.136`, +36): каталог опциональных расширений (`consoleExt_*`).
+  - `settings.ourFreeModel` (`3.1.5`, +12, ~3), `dsh-usage-stats` (`0.7.2`, +10, ~2), `settings.opencode` (`0.5.55`, +5, ~1), `dsh-cron` (`0.3.63`, +3).
+  - **Метрики, бейджи и баннер**: `supported-inventory.json` обновлён под актуальные версии 41 пакета (`29 511` UI-ключей, `195` пространств имён, `100%` покрытие), обновлены бейджи в `README.md`/`README.ru.md`/`README.zh.md` (`npm-v0.4.57`, `29511`) и баннер `media/banner.jpg` (`DSH v0.3.0-RC.4 · 29 511 КЛЮЧЕЙ`).
+
 ## 0.4.56 (2026-12-19)
 
 - Hygiene (#708): replaced 75 silent error-suppression sites with debug/noteSuppressed logging in client template/server modules and rebuilt client.
