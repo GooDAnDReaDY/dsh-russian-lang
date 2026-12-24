@@ -1,3 +1,15 @@
+## [0.4.59] - 2026-12-24
+
+### Added
+- Compatibility with DeepSeek Harness **v0.4.0-alpha.1** (`>=0.4.0-alpha.1 <0.5.0-0` in `engines.dsh`, `dsh.compatibility.dsh`, all `@deepseek-ai/dsh-*` peers, and `dshReleases["0.4.0-alpha.1"] = "compatible"`).
+- Translated **536 new keys** across 20 core namespaces (`codeViewer`, `imConnector`, `sidechat`, `worktreeUi`, `cuaPermissions`, `inspectorPanel`, `execHost`, `pluginManager`, `settings.models`, `workspace`, `sessionPanel`, `connectors`, `settings.account`, `sidebarPdf`, `cotTranslation`, `conversation`, `liveshare`, `model`, `settings.webSearch`, `schedule.manager`) in `ru/27-040a1-new.json` — total **30,066 keys** (`6,497` core + `23,569` plugins, 100.0% coverage).
+- Added 3rd core shard (`lib/locales/core-extra2.json`) and updated `build.py`, `lib/locales.js`, and `lib/index.js` so every shard stays well below the 256 KiB DSH Store limit (`199.9 kB`, `199.8 kB`, `139.7 kB`).
+
+### Changed
+- Updated **36 changed core strings** in-place to match DSH v0.4.0-alpha.1 phrasing.
+- Synced updated production plugin versions in `supported-inventory.json`: `@goodandready/dsh-smart-restart@0.1.23`, `@michengai/dsh-agency-agents@1.6.3`, `@michengai/dsh-skills-manager@1.5.23`.
+- Updated `media/banner.jpg` (`DSH v0.4.0-ALPHA.1 · 30 066 КЛЮЧЕЙ`) and documentation.
+
 ## [0.4.58] - 2026-12-24
 
 ### Added & Updated
