@@ -360,7 +360,9 @@ function validateDict(filePath, glossaryPath) {
       try {
         const parsed = JSON.parse(fs.readFileSync(defaultGPath, 'utf8'))
         glossary = parsed.terms || parsed
-      } catch (_) {}
+      } catch (err) {
+        if (process.env.DSH_I18N_DEBUG) console.warn('[dsh-i18n] glossary parse failed:', err?.message || err)
+      }
     }
   }
 
