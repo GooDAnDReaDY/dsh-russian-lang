@@ -1,8 +1,9 @@
-## [0.4.68] - 2026-12-26
+## [0.4.69] - 2026-12-26
 
 ### Added
-- **Report untranslated key helpers** (#729): `buildReportIssuePayload` and `buildReportIssueUrl` in `lib/pure.js`.
-- **Custom patch validation** (#735, #752): `validateCustomLocalePatch` and `validateBackupBundle` with prototype-pollution guards.
-- **Glossary & key search** (#736): `searchGlossaryAndKeys` across `glossary.json` and core dictionaries.
-- **Update badge helper** (#739): `computeUpdateBadge(inventory, installedDeps)`.
+- **Diagnostic CLI** (#743): `tools/doctor.mjs`.
+- **Upstream Gitea issue drafter** (#740): `tools/upstream_issue_draft.py` (dry-run by default).
+- **Read-only batch reviewer** (#764): `tools/review_batch.py` checking CJK, placeholders, and `glossary.json`.
+- **Hybrid native-RU helper** (#728): `isNativeRuNamespace` in `lib/pure.js`.
+- **Style presets** (#744): `STYLE_PRESETS` and `applyStylePreset` (`default`, `tech-en`, `informal`) in `lib/pure.js`.
 
