@@ -1,4 +1,4 @@
 
-export function isNativeRuNamespace(ns: string, inventory: any): boolean
-export const STYLE_PRESETS: Record<string, Record<string, string>>
-export function applyStylePreset(text: string, preset?: string): string
+export const XRAY_SOURCES: readonly string[]
+export const XRAY_HOTKEY: string
+export function formatXrayTooltip(opts?: { source?: string; ns?: string; key?: string }): string
