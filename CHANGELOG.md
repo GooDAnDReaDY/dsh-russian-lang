@@ -1,3 +1,18 @@
+## [0.4.61] - 2026-12-26
+
+### Added
+- **DSH v0.4.0-alpha.2 compatibility**: `dshReleases["0.4.0-alpha.2"] = "compatible"`, `core.supported_version = "0.4.0-alpha.2"`.
+- **Core 0.4.0-alpha.2**: 26 new keys (`agent-loop`, `agent-team`, `conversation`, `permission.access`, `pluginRecommendations`, `workspace`) in `ru/28-040a2-new.json` and 12 updated core strings.
+- **Updated plugins**: `config-manager` (+61, ~1), `config-manager-sync` (+91, ~2), `dsh-cron` (+23), `skills-manager` (+11), `dsh-image-gen` (~2), `dsh-skill-explorer` (~1) — total **30,304 keys** (`6,523` core + `23,781` plugins, 100.0% coverage).
+- **dsh-moa** (#702): 10 new keys (`aggregator.ast_merge_*`, `speculative_moa_title`, `adversarial_tdd_title`, `visual_moa_*`, `quota_balancing_*`, `self_healing_*`) and updated `profiler_gate_title`/`profiler_gate_desc`.
+- **dsh-voice** (#723): 12 new UI keys (`transcribeFile`, `insertTranscript`, `cloudStreaming`, `localStreaming`, `localStreamIntervalMs`, `learnFromEdits`, `hotkeysTitle`, `addHotkey`, `hotkeyModeHold`, `hotkeyModeToggle`, `hotkeyConflict`, `learnedTitle`).
+- **dsh-image-gen** (#724): 4 new annotation/vault keys (`inpaint.box`, `inpaint.arrow`, `vault.findSimilar`, `vault.similarResults`) and updated `inpaint.title`.
+- Verified complete existing coverage for **dsh-agent-loop-guard** (#700), **dsh-goal** (#701), **dsh-image-gen 0.12.48/0.12.50** (#703, #714), and **dsh-cron** (#704).
+- **Tooling**:
+  - `extract-dicts.py` (#727): quote-escape normalization and `ui-schedule` TypeScript locale extraction.
+  - `build.py --sync-installed` (#730): auto-sync `supported-inventory.json` plugin versions from the active DSH profile (synced 37 drifted plugin versions).
+  - `tools/update_banner.py` (#731): reusable banner generator with overflow guard (`DSH v0.4.0-ALPHA.1 · 30 092 КЛЮЧЕЙ`).
+
 ## 0.4.60 (2026-12-24)
 
 ### Added

@@ -1,7 +1,7 @@
 {
   "name": "@goodandready/dsh-russian-lang",
-  "version": "0.4.60",
-  "description": "Полная русская локализация DeepSeek Harness (DSH): ядро v0.4.0-alpha.1 + 92 плагина экосистемы, 13,055 -> 30,066 UI keys, 100% покрытие, естественный русский язык",
+  "version": "0.4.61",
+  "description": "Полная русская локализация DeepSeek Harness (DSH): ядро v0.4.0-alpha.2 + 92 плагина экосистемы, 13,055 -> 30,304 UI keys, 100% покрытие, естественный русский язык",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -78,7 +78,8 @@
         "0.3.0-rc.2": "compatible",
         "0.3.0-rc.4": "compatible",
         "0.3.0-rc.5": "compatible",
-        "0.4.0-alpha.1": "compatible"
+        "0.4.0-alpha.1": "compatible",
+        "0.4.0-alpha.2": "compatible"
       },
       "dsh": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.4.0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
     }
