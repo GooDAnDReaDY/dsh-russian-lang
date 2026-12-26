@@ -1,9 +1,11 @@
-## [0.4.66] - 2026-12-26
+## [0.4.67] - 2026-12-26
 
 ### Added
-- **Russian pluralization** (#733): `pluralRu(n, one, few, many)` helper in `lib/pure.js` and `tools/lint_plurals.py` audit.
-- **Russian `Intl` helpers** (#748): `formatBytesRu` and `formatDateRu` exported from `lib/pure.js`.
-- **Dead key audit** (#737): `tools/audit_dead_keys.py` reports extra/orphaned keys across `ru/` and `ru-plugins/`.
-- **Wording drift baseline** (#756): `tools/baseline_drift.py` and `upstream/drift-baseline.json`.
-- **Plugin ranking** (#761): `tools/rank_plugins.py` ranks supported plugins by dictionary size for priority maintenance.
+- **a11y & no-translate guards** (#750, #751): exported `TRANSLATABLE_ATTRS` (incl. `aria-description`), `NO_TRANSLATE_SELECTORS` (incl. `codeViewer`/`worktreeUi`), and `isNonTranslatableText` from `lib/pure.js`.
+- **Resilient shard loading** (#766): `getCoreShardSafe(shard)` in `lib/locales.js`.
+- **Custom dictionary hot-reload** (#747): debounced `watchUserCustomLocales` watcher in `lib/locales.js`.
+- **Live toggle contract test** (#760): `test/test_batch6_dom_resilience.mjs`.
+
+### Fixed
+- **Audit fix**: fixed `tools/baseline_drift.py` to capture the real wording drift count from `check-coverage.py` into `upstream/drift-baseline.json`.
 
