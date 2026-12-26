@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/DSH-v0.3.0--rc.5%2B-blue.svg?style=for-the-badge&labelColor=1e1b4b" alt="DSH v0.4.0-alpha.2+">
   <img src="https://img.shields.io/badge/覆盖率-100%25-10b981.svg?style=for-the-badge&labelColor=064e3b" alt="100% 覆盖率">
-  <img src="https://img.shields.io/badge/UI词条-30304-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="30304 词条">
+  <img src="https://img.shields.io/badge/UI词条-30315-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="30315 词条">
   <img src="https://img.shields.io/badge/生态插件-92+-0ea5e9.svg?style=for-the-badge&labelColor=082f49" alt="92+ 插件">
 </p>
 
