@@ -1,12 +1,8 @@
-## [0.4.62] - 2026-12-26
+## [0.4.63] - 2026-12-26
 
 ### Added
-- **Unified release pipeline** (#725): `tools/release.py` (defaults to dry-run; `--execute` runs check, tag, sanitized GitHub mirror, `gh release create --latest`, and `npm publish`).
-- **Gitea CI mirror check** (#745): added `./scripts/publish-github.sh --check` step to `.gitea/workflows/ci.yml`.
-- **Release notes generator** (#755): `tools/changelog_draft.py` builds structured draft entries from git tag diffs.
-- **Banner contrast check** (#763): added WCAG `>= 4.5:1` luminance contrast self-check to `tools/update_banner.py`.
-
-### Fixed
-- **npm publish warning** (#749): normalized `package.json` `bin.dsh-i18n` to `"bin/dsh-i18n.mjs"` (removed leading `./`).
-- **Audit fixes**: updated `test/test_dsh_040a1.mjs` to accept `0.4.0-alpha.2` in `supported_version`; fixed `SyntaxWarning` escape sequence in `tools/self_ru_scan.py`.
+- **HTTP compression** (#741): `sendJsonWithEtag` in `lib/index.js` now negotiates `br` / `gzip` via `Accept-Encoding` with `Vary: Accept-Encoding` and bounded compressed buffer caching.
+- **Lazy `zh-ru` endpoint** (#767): added `/api/dsh-russian-lang/dict/zh-ru` and `?zhRu=0` option on `/api/dsh-russian-lang/dict/core`.
+- **Startup benchmark** (#742): added `tools/bench_startup.mjs` reporting shard sizes, namespace counts, parse/merge latency, and heap delta.
+- **Cache & headroom tests** (#726, #765): added `test/test_batch2_perf.mjs` enforcing `lib/client.js <= 208 KiB`, shard `< 256 KiB`, compression, and ETag cache invariants.
 
