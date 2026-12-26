@@ -1,11 +1,9 @@
-## [0.4.64] - 2026-12-26
+## [0.4.65] - 2026-12-26
 
 ### Added
-- **Compatibility matrix test** (#746): `test/test_compat_matrix.mjs` verifies `engines.dsh`, `dsh.compatibility.dsh`, `@deepseek-ai/dsh-*` peers, and `dshReleases`.
-- **Contract invariants test** (#732): `test/test_invariants.mjs` verifies valid JSON, zero unintended CJK across all `ru/` & `ru-plugins/`, and shard/bundle size limits.
-- **HTTP endpoint integration test** (#759): `test/test_http_dict_endpoints.mjs` exercises `/api/dsh-russian-lang/dict/core` (`shard`, `304`, `gzip`, `?zhRu=0`, `403`, `405`).
-- **Playwright UI smoke scaffold** (#769): `tools/smoke_ui_screens.mjs` checks key screens for raw keys, CJK remnants, and console errors when `DSH_URL` is set.
-
-### Fixed
-- **Legacy `openwiki` tests** (#762): archived `test_v0330/0331/0332_release.mjs` under `test/archive/` so clean checkouts run without missing-`openwiki/` failures.
+- **Security linter** (#758): `tools/lint_security.py` scans all dictionaries for invisible/bidi/control characters and unsafe HTML/script patterns.
+- **JSON Schema** (#770): `schemas/locale-dict.schema.json` + validation across all `ru/*.json` and `ru-plugins/*.json` files.
+- **Typography linter** (#757): `tools/lint_typography.py` reports double spaces, stray spaces before punctuation, and ASCII ellipses.
+- **Length/truncation linter** (#734): `tools/lint_length.py` flags short EN strings whose RU translation exceeds 2.2x length.
+- **TM consistency linter** (#738): `tools/lint_consistency.py` reports identical EN strings translated differently across core namespaces.
 
