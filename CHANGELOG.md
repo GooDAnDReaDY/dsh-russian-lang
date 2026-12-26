@@ -1,8 +1,11 @@
-## [0.4.63] - 2026-12-26
+## [0.4.64] - 2026-12-26
 
 ### Added
-- **HTTP compression** (#741): `sendJsonWithEtag` in `lib/index.js` now negotiates `br` / `gzip` via `Accept-Encoding` with `Vary: Accept-Encoding` and bounded compressed buffer caching.
-- **Lazy `zh-ru` endpoint** (#767): added `/api/dsh-russian-lang/dict/zh-ru` and `?zhRu=0` option on `/api/dsh-russian-lang/dict/core`.
-- **Startup benchmark** (#742): added `tools/bench_startup.mjs` reporting shard sizes, namespace counts, parse/merge latency, and heap delta.
-- **Cache & headroom tests** (#726, #765): added `test/test_batch2_perf.mjs` enforcing `lib/client.js <= 208 KiB`, shard `< 256 KiB`, compression, and ETag cache invariants.
+- **Compatibility matrix test** (#746): `test/test_compat_matrix.mjs` verifies `engines.dsh`, `dsh.compatibility.dsh`, `@deepseek-ai/dsh-*` peers, and `dshReleases`.
+- **Contract invariants test** (#732): `test/test_invariants.mjs` verifies valid JSON, zero unintended CJK across all `ru/` & `ru-plugins/`, and shard/bundle size limits.
+- **HTTP endpoint integration test** (#759): `test/test_http_dict_endpoints.mjs` exercises `/api/dsh-russian-lang/dict/core` (`shard`, `304`, `gzip`, `?zhRu=0`, `403`, `405`).
+- **Playwright UI smoke scaffold** (#769): `tools/smoke_ui_screens.mjs` checks key screens for raw keys, CJK remnants, and console errors when `DSH_URL` is set.
+
+### Fixed
+- **Legacy `openwiki` tests** (#762): archived `test_v0330/0331/0332_release.mjs` under `test/archive/` so clean checkouts run without missing-`openwiki/` failures.
 
