@@ -1,9 +1,9 @@
-## [0.4.65] - 2026-12-26
+## [0.4.66] - 2026-12-26
 
 ### Added
-- **Security linter** (#758): `tools/lint_security.py` scans all dictionaries for invisible/bidi/control characters and unsafe HTML/script patterns.
-- **JSON Schema** (#770): `schemas/locale-dict.schema.json` + validation across all `ru/*.json` and `ru-plugins/*.json` files.
-- **Typography linter** (#757): `tools/lint_typography.py` reports double spaces, stray spaces before punctuation, and ASCII ellipses.
-- **Length/truncation linter** (#734): `tools/lint_length.py` flags short EN strings whose RU translation exceeds 2.2x length.
-- **TM consistency linter** (#738): `tools/lint_consistency.py` reports identical EN strings translated differently across core namespaces.
+- **Russian pluralization** (#733): `pluralRu(n, one, few, many)` helper in `lib/pure.js` and `tools/lint_plurals.py` audit.
+- **Russian `Intl` helpers** (#748): `formatBytesRu` and `formatDateRu` exported from `lib/pure.js`.
+- **Dead key audit** (#737): `tools/audit_dead_keys.py` reports extra/orphaned keys across `ru/` and `ru-plugins/`.
+- **Wording drift baseline** (#756): `tools/baseline_drift.py` and `upstream/drift-baseline.json`.
+- **Plugin ranking** (#761): `tools/rank_plugins.py` ranks supported plugins by dictionary size for priority maintenance.
 

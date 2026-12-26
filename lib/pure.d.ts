@@ -49,3 +49,7 @@ export declare class DomMutationMultiplexer {
   disconnect(): void
 }
 export declare function createDomMutationMultiplexer(rootTarget?: any, options?: any): DomMutationMultiplexer
+
+export function pluralRu(n: number, one: string, few: string, many: string): string
+export function formatBytesRu(bytes: number): string
+export function formatDateRu(value: Date | number | string): string
