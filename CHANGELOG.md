@@ -1,3 +1,19 @@
+## 0.5.0 (2026-12-27)
+
+### Added
+- **DSH `v0.4.0-rc.1` compatibility** (#792): `dshReleases["0.4.0-rc.1"] = "compatible"`, `core.supported_version = "0.4.0-rc.1"`, verified against `@deepseek-ai/dsh@0.4.0-rc.1` (`cordis@4.3.0`, `schemastery@3.21.0`).
+- **226 new plugin keys** translated (0 CJK, exact placeholders, glossary 16/16):
+  - `dsh-cron` (`0.4.0`): **+156 keys** (DAG chain graph editor, run comparison diff, cost optimization benchmark, session distillation, sandbox replay, KV state editor, GitOps sync, quiet hours & digest notifications).
+  - `@goodandready/dsh-agent-loop-guard` (`0.3.21`): **+39 new**, **~1 changed** (`copyDump`) — active sessions, Prometheus `/metrics`, manual overrides/snooze, tool quarantine, context preset rules, reflexive/side-effect guards.
+  - `dsh-market` (`1.89.1`): **+13 keys** (sponsor list diagnostics).
+  - `settings.pluginConsole` (`0.5.137`): **+12 keys** (offline core alignment preparation).
+  - `@goodandready/dsh-dsml-artifact-guard` (`0.2.29`): **+6 keys** (quick profiles & unsaved changes).
+- Total: **30,541 keys** (`6,523` core + `24,018` plugins, 100.0% coverage).
+
+### Changed
+- **10 updated core strings** for DSH `v0.4.0-rc.1` (`agent-team`, `conversation`, `forgePanel`, `settings.models`, `settings.webSearch`).
+- Synced all 12 updated production plugin versions into `supported-inventory.json`, updated `media/banner.jpg` (`DSH v0.4.0-RC.1 · 30 541 КЛЮЧЕЙ`) and `COVERAGE.md`.
+
 ## 0.4.71 (2026-12-26)
 
 ### Fixed
