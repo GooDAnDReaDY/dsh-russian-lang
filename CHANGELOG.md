@@ -1,3 +1,13 @@
+## 0.5.1 (2026-12-28)
+
+### Added
+- **`dsh-github-ops` 0.6.28–0.6.30** (#794, #795, #796): translated **98 new UI keys** (Worktree creation, Projects v2, Actions Health & Caches, Security Fix with Agent, Matrix Hygiene, Auto-merge badges, Review Checklist, Share as Gist, extension updater, chat link tracking).
+- **`@goodandready/dsh-dsml-artifact-guard` 0.2.37**: translated **65 new keys** and updated **2 changed keys** (dry-run tester, token presets, reasoning/tool-call salvage, telemetry persistence/redaction, rollback, validation warnings).
+- **`dsh-better-sidebar` 0.37.0**: translated **12 new keys** and updated **1 changed key** (rectangle measure tool, 3D Model Viewer recommendation cards).
+- Documented agreed `complementOnly` default-replace / opt-in-complement policy in `docs/design/DESIGN.md`.
+- Verified complete coverage for `dsh-cron` 0.3.67–0.4.0 (#786–#790) and synced all updated production plugin versions into `supported-inventory.json`.
+- Total: **30,716 keys** (`6,523` core + `24,193` plugins, 100.0% coverage).
+
 ## 0.5.0 (2026-12-27)
 
 ### Added
