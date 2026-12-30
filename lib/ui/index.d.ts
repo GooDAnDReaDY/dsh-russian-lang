@@ -42,3 +42,8 @@ export declare function getSupportedEngines(opts?: any): EngineOption[]
 
 export declare function buildProposalPayload(meta?: any, originalText?: string, proposedText?: string, comment?: string, version?: string): any
 export declare function createInspectorPillElement(opts?: any): any
+
+export declare const RESTORABLE_SETTINGS_KEYS: string[];
+export declare function createHeaderComponents(deps: Record<string, any>): { QuickLangSwitch: Function; ExportMarkdownButton: Function };
+export declare function createTranslateTurnAction(deps: Record<string, any>): { translateTurnContent: (text: string) => Promise<{ translatedText?: string; error?: string }>; TranslateTurnAction: Function };
+export declare function createSettingsCardComponent(deps: Record<string, any>): { FallbackChevron: Function; SettingsCard: Function };

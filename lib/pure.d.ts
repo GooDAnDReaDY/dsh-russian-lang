@@ -105,10 +105,7 @@ export declare function pluralForm(n: number): 'one' | 'few' | 'many'
 export declare function pluralRu(n: number, one: string, few: string, many: string): string
 export declare function resolvePluginNamespace(pkgName: string, pluginCache?: Record<string, any>): string | null
 export declare function rewriteRussianSlashCommand(line: string): string
-export declare function searchGlossaryAndKeys(query: string, opts?: { glossary?: any; core?: Record<string, Record<string, string>>; limit?: number }): {
-  terms: Array<{ term: string; canonical: string; allowed: string[] }>
-  keys: Array<{ namespace: string; key: string; value: string }>
-}
+export declare function searchGlossaryAndKeys(query: string, opts?: { glossary?: Record<string, any>; core?: Record<string, Record<string, string>>; enCore?: Record<string, Record<string, string>>; limit?: number }): { terms: Array<{ term: string; canonical: string; allowed: string[]; forbidden: string[]; status: string; matchedVariant: string }>; keys: Array<{ namespace: string; key: string; value: string; en?: string }> }
 export declare function stemRussian(word: string): string
 export declare function translit(text: string, direction?: string): string
 export declare function translitEnToRu(text: string): string

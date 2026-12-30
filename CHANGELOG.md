@@ -1,3 +1,37 @@
+## 0.5.5 (2026-12-30)
+
+Полное закрытие всех 17 переоткрытых задач повторной приёмки `v0.5.4` (`#414`, `#533`, `#534`, `#547`, `#548`, `#630`, `#634`, `#736`, `#740`, `#743`, `#747`, `#752`, `#756`, `#766`, `#769`, `#772`, `#808`).
+
+### Исправлено и улучшено
+- **Реальная декомпозиция клиента и сборка через `esbuild` (`#533`, `#534`, `#630`)**:
+  - Из `lib/client.template.js` выделены реальные модульные компоненты и сервисы (`lib/core/dictionary-cache.js`, `lib/ui/quick-switch-component.js`, `lib/ui/translate-turn-action.js`, `lib/ui/settings-card-component.js`), подключаемые напрямую в рабочие слоты DSH.
+  - Создан настоящий `esbuild`-сборщик `scripts/build-client.mjs` (`lib/ui/client-modules-entry.js`) без ручного вырезания `import`-строк регулярками: `INSPECTOR_STYLES` из `lib/ui/styles.js` автоматически попадает в `lib/client.js`, ESLint 8 из CI проходит с 0 ошибок, а `ui.getOrCreateInspectorHost(document)` создаёт ShadowRoot со стилями.
+  - Исправлены декларации `lib/commands.d.ts` (`rewriteRussianSlashCommand`, `registerSlashAliases().dispose()`) и добавлен `lib/locales.d.ts` с экспортом типов в `package.json`; добавлены скрипты `build:client` и `typecheck`.
+- **Совместимость с SDK `@deepseek-ai/dsh-llm` 0.4.0-rc.2 (`#547`)**:
+  - `resolveLlmRoute` передаёт обязательный идентификатор провайдера `provider` в `llm.listModels(provider)`, а HTTP-обработчик `/api/dsh-russian-lang/translate` передаёт полный контекст (`llm`, `auxiliaryModel`, `settings`, `provider`, `model`).
+- **Переключатель русских слэш-команд (`#548`)**:
+  - Клиентский перехватчик `installSlashCommandInterceptor` теперь проверяет `slashAliasesEnabled()` динамически без перезагрузки страницы (на Enter и клике по кнопке отправки).
+- **Безопасный `dispose()` и сохранение поздних правок владельцев (`#414`)**:
+  - `restoreForeignDicts` отслеживает точное записанное плагином значение и не затирает более поздние изменения владельца чужого словаря (`native -> native-v2`).
+  - `dispose()` очищает все расширения `runtime`, включая `toggleXray`, `isXrayActive`, `failedShards`, `retryCoreLoad`, `onShardStateChange`, `onXrayChange`, `reloadCustomLocales`.
+- **Полное восстановление настроек из бэкапа (`#752`)**:
+  - `SettingsCard` восстанавливает все экспортируемые поля схемы `Config` (`RESTORABLE_SETTINGS_KEYS`) и `overrides` через `safeSet`, и при отказе любой записи или POST показывает ошибку вместо сообщения об успехе.
+- **Перевод всех 33 новых ключей `dsh-key-rotation 0.8.109` (`#808`) и синхронизация `DESIGN.md` (`#634`)**:
+  - Добавлены все 33 ключа `dsh-key-rotation 0.8.109` (QoS lanes, автовывод по балансу, What-If Replay, Canary, группировка расхода) с проверкой плейсхолдеров; `supported-inventory.json` и `docs/design/DESIGN.md` синхронизированы (`DSH v0.4.0-rc.2`, 30 893 ключей, 200 пространств имён).
+- **Fail-closed E2E-скрипт экранов (`#769`)**:
+  - `tools/smoke_ui_screens.mjs` требует реального уникального маркера для каждого экрана и завершается ненулевым кодом на пустом стенде без DSH.
+- **Поиск по глоссарию и EN-оригиналам (`#736`)**:
+  - `searchGlossaryAndKeys` и `/api/dsh-russian-lang/search` ищут по `allowed` и `forbidden` вариантам с выводом статуса (`канон` / `допустимо` / `запрещено`), а также по EN-оригиналам.
+- **Живой hot-reload пользовательских словарей в открытом браузере (`#747`)**:
+  - `watchUserCustomLocales` отслеживает родительский каталог до первого создания `~/.dsh/locales/ru/`; сервер публикует SSE-события `/api/dsh-russian-lang/events`, а клиент мгновенно перезагружает словари в режиме `replace` (включая откат удалённых ключей) без перезагрузки страницы.
+- **Реактивные баннеры шардов и кнопки X-Ray (`#766`, `#768`)**:
+  - `SettingsCard` подписан на `runtime.onShardStateChange` и `runtime.onXrayChange`: поздний отказ шарда появляется автоматически, после успешного retry предупреждение исчезает без второго действия, а надпись кнопки X-Ray синхронизируется с `Alt+Shift+L`.
+- **Диагностика `doctor`, таймер плагинов, классификация drift и изолированный движок локалей (`#743`, `#740`, `#756`, `#772`)**:
+  - `runDoctor()` возвращает фактическую версию DSH (`activeDshVersion`), статус совместимости `dshCompatibility` (`compatible` / `incompatible` / `unknown`) и санитизированный журнал `suppressedErrors` из `lib/note.js`.
+  - `tools/upstream_check.py` (точка входа systemd-таймера) отслеживает обновления и новые ключи плагинов и обновляет существующую сводную задачу Gitea.
+  - `tools/baseline_drift.py` классифицирует исходные записи `term_check.collect_wording_drift()` со 100% сверкой суммы (`sum(categories) == 1330`, учёт `overlaps` и `unclassified`).
+  - `createLocaleEngine({ locale, customHome })` полностью изолирован от глобального RU-кеша.
+
 ## 0.5.4 (2026-12-30)
 
 Патч-релиз по итогам независимого пост-релизного аудита `v0.5.3` (4 задачи: `#811`–`#814`).
