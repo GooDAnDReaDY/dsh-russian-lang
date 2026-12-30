@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-russian-lang",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Full Russian localization for DeepSeek Harness v0.4.0-rc.2 (30,860 UI keys across core + 92 plugins, 100% coverage) with smart Russian typography, keyboard layout fixer & DOM translator.",
   "type": "module",
   "main": "lib/index.js",

@@ -30,6 +30,7 @@ dsh-i18n (v${getPkgVersion()}) — Инструмент локализации �
   extract <каталог>            Извлечь ключи локализации (t('...'), translate('...')) из исходников
   validate <файл.json>         Проверить файл словаря на синтаксис, плейсхолдеры и глоссарий
   scaffold <имя-плагина>       Создать структуру и стартовый шаблон локализации для плагина
+  doctor [--json]              Диагностика словарей, шардов, профиля DSH и покрытия
 
 Опции:
   -o, --out <путь>             Путь для сохранения результата
@@ -503,7 +504,23 @@ if (command === 'extract') {
   }
   const ok = validateDict(path.resolve(file), glossary ? path.resolve(glossary) : null)
   process.exit(ok ? 0 : 1)
-} else if (command === 'scaffold') {
+} else if (command === 'doctor') {
+    const { runDoctor } = await import('../lib/locales.js')
+    const report = runDoctor()
+    if (args.includes('--json')) {
+      console.log(JSON.stringify(report, null, 2))
+    } else {
+      console.log(`dsh-russian-lang doctor (v${report.pluginVersion}, DSH ${report.supportedDsh})`)
+      console.log(`  Profile: ${report.profileDir}`)
+      console.log(`  Core:    ${report.core.keys} keys across ${report.core.namespaces} namespaces`)
+      for (const [s, info] of Object.entries(report.shards)) {
+        console.log(`  Shard ${s}: ${info.ok ? `OK (${info.keys} keys, ${info.bytes} B)` : `ERROR: ${info.error}`}`)
+      }
+      console.log(`  Plugins: ${report.plugins.full} full, ${report.plugins.headless} headless, ${report.plugins.partial} partial, ${report.plugins.unverified} unverified (total ${report.plugins.total})`)
+      console.log(`  User custom locales: ${report.userCustomLocales.keys} keys (${report.userCustomLocales.dir})`)
+    }
+    process.exit(report.ok ? 0 : 1)
+  } else if (command === 'scaffold') {
   const name = args[1]
   if (!name) {
     console.error('Ошибка: Укажите имя плагина (dsh-i18n scaffold <plugin-name>)')

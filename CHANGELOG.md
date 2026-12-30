@@ -1,3 +1,22 @@
+## 0.5.3 (2026-12-30)
+
+### Полное подключение UI, runtime, CLI и инструментов аудита (Audit Release 2/2)
+- **#634 (актуальные метрики карточки и документации)**: убраны устаревшие захардкоженные числа `101 / 2 442 / 6 153` в `SettingsCard`; карточка получает динамические метрики из `build.py` и `GET /api/dsh-russian-lang/status/plugins` (`inventoryMetrics`).
+- **#739 (честный статус покрытия до загрузки данных)**: убран преждевременный зелёный бейдж `100%` до получения сведений о профиле; добавлены реальные счётчики подтверждённых/неподтверждённых плагинов и `updateBadge` (`computeUpdateBadge`).
+- **#729 (структурированный JSON и GitHub Issue в инспекторе)**: кнопка отчёта в инспекторе формирует JSON через `buildReportIssuePayload` (с версиями DSH и плагина) и предзаполненную ссылку `buildReportIssueUrl`.
+- **#735 (предпросмотр и строгая валидация импорта словарей)**: импорт JSON-переопределений в `SettingsCard` проверяет все ключи и типы значений через `validateCustomLocalePatch` (отклоняя нестроковые значения и опасные ключи) и требует подтверждения на шаге предпросмотра до вызова `scope.set`.
+- **#736 (поиск по глоссарию и ключам в UI)**: добавлен маршрут `GET /api/dsh-russian-lang/search` и интерактивный поиск по `glossary.json` и ключам словарей прямо в `SettingsCard`.
+- **#744 (пресеты стиля терминологии)**: добавлена настройка `stylePreset` (`default` / `tech-en` / `informal`) в `Config`, применение `applyStylePreset` в `runtime.translate` и селектор стиля в `SettingsCard`.
+- **#752 (резервное копирование настроек и `~/.dsh/locales/ru/`)**: добавлены `exportBackupBundle` / `importBackupBundle`, маршруты `GET/POST /api/dsh-russian-lang/backup` и кнопки экспорта/импорта полного бэкапа в `SettingsCard` с проверкой `validateBackupBundle`.
+- **#767 (отложенная загрузка `zh-ru`)**: клиент запрашивает `/api/dsh-russian-lang/dict/core?zhRu=0` при старте и загружает `/api/dsh-russian-lang/dict/zh-ru` лениво только при первом появлении CJK в DOM.
+- **#768 (рабочий режим X-Ray `Alt+Shift+L`)**: подключены глобальная горячая клавиша `Alt+Shift+L`, переключатель X-Ray в `SettingsCard`, подсветка источников (`ru`, `fallback-en`, `user-override`) с тултипами `formatXrayTooltip` и полная очистка при выключении / `dispose()`.
+- **#747 (горячая перезагрузка пользовательских словарей)**: `watchUserCustomLocales` подключён в `lib/index.js` со сбросом `_compressedCache`, обновлением `revision` и корректным закрытием вотчера при выгрузке.
+- **#743 (диагностика `doctor` в поставляемом пакете)**: добавлены `runDoctor()` в `lib/locales.js`, подкоманда `dsh-i18n doctor [--json]` в поставляемом CLI `bin/dsh-i18n.mjs` и маршрут `GET /api/dsh-russian-lang/doctor`.
+- **#539 (единый резолвер профиля DSH)**: `resolveProfileDir()` в `lib/locales.js` и `lib/plugin-updater.js` унифицированы (приоритет `DSH_PROFILE_DIR` → `DSH_PROFILE` → `web`).
+- **#772 (отвязка движка от жёсткого `ru`)**: добавлены `DEFAULT_LOCALE`, `getUserLocalesDir(customHome, locale)`, `createLocaleEngine({ locale })` в `lib/locales.js` и `TARGET_LOCALE` в `lib/client.template.js`.
+- **#754 / #745 (публичное зеркало GitHub и CI-проверка)**: `scripts/publish-github.sh` теперь включает `CONTRIBUTING.md` и `.github/ISSUE_TEMPLATE/*`, учитывает отрицательные исключения `!` из `package.json` `files` (исключая `core.json` и `plugins-en/`) и реально проверяет состав в `--check`.
+- **#520 / #740 / #756 / #764 / #769 / #770 (инструменты и схемы)**: `upstream_check.py` проверяет ветку до записи файлов и не ссылается на удалённый `core-en.json`; `upstream_watch.py` отслеживает обновления `supported_plugins`; `baseline_drift.py` классифицирует расхождения по категориям; `review_batch.py` поддерживает `--git-diff` и проверки орфографии/стиля; `smoke_ui_screens.mjs` выполняет навигацию по экранам DSH; `schemas/locale-dict.schema.json` запрещает пустые строки (`minLength: 1`) и проверяет формат namespace.
+
 ## 0.5.2 (2026-12-30)
 
 ### Критические исправления ядра, SDK и приёмки (Audit Release 1/2)
