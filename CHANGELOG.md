@@ -1,3 +1,22 @@
+## 0.5.2 (2026-12-30)
+
+### Критические исправления ядра, SDK и приёмки (Audit Release 1/2)
+- **#414 (полная очистка при отключении плагина)**: `SafeLocaleProxy` теперь отслеживает исходный `ctx.locale.register` и все мутации/добавления ключей в чужих словарях; при `dispose()` восстанавливаются исходные значения и удаляются добавленные ключи, возвращается оригинальный `ctx.locale.register` и снимается флаг `__safeLocaleInstalled`.
+- **#548 (русские слэш-команды через перехват композера)**: убрана отклонённая SDK серверная регистрация кириллических имён в `ctx.command.register`; добавлен клиентский перехватчик `lib/ui/slash-interceptor.js`, переписывающий 17 русских команд (`/цель` → `/goal`, `/план` → `/plan`, `/справка` → `/help` и др.) прямо в композере перед отправкой с полной очисткой обработчиков при `dispose()`.
+- **#547 (контракт `ctx.llm.stream` DSH 0.4.0-rc.2)**: `translateLLM` и `resolveLlmRoute` теперь разрешают `provider` и `model` (через `auxiliaryModel`, `llm.listProviders()`, настройки или явные опции), передают обязательные поля в `llm.stream` и обрабатывают failure-чанки потока.
+- **#766 (изоляция отказов шардов ядра)**: `getCoreDictionaries()` загружает `core-base.json`, `core-extra.json` и `core-extra2.json` независимо (потеря любого одного шарда больше не обнуляет остальные пространства имён); `getCoreShardSafe()` честно возвращает `{ ok: false, error }` при отсутствии/повреждении файла и подключён к `/api/dsh-russian-lang/dict/core?shard=...` (HTTP 503); в карточке настроек добавлен баннер ошибки шардов с кнопкой «Повторить загрузку».
+- **#751 / #750 (защита Monaco/редакторов кода и перевод `aria-description`)**: `NO_TRANSLATE_SELECTORS` (включая `.monaco-editor`, `.cm-editor`, `.xterm`, `[data-code-viewer]`, `[data-worktree-branch]`, `[data-git-hash]`) и `TRANSLATABLE_ATTRS` (с `aria-description`) перенесены в `lib/core/dom-multiplexer.js` и напрямую подключены в живой DOM-переводчик `lib/client.js`.
+- **#741 (RFC 9110 `Accept-Encoding` с `q=0`)**: добавлена функция `selectHttpEncoding()` с корректным разбором весов качества `q` (включая `br;q=0`, `gzip;q=0`, `*;q=0`).
+- **#533 / #534 (декомпозиция клиента, esbuild-сборка и полные декларации TypeScript)**: вынесены клиентские модули `lib/ui/slash-interceptor.js` и `lib/ui/markdown-export.js`; в `build.py` добавлена AST-минификация через `esbuild`; `lib/index.d.ts` и `lib/pure.d.ts` приведены в 100% соответствие со всеми 74+ экспортами JS и проверены внешним `tsc --module nodenext --noEmit`.
+- **#725 (жёсткие проверки `tools/release.py`)**: скрипт выпуска теперь блокирует запуск (включая dry-run) при расхождении `--version` с `package.json`/`package-lock.json`, отсутствии секции в `CHANGELOG.md` или грязном git-дереве, а также включает `npm test`, `npm run check` и `npm run check:self` в обязательный конвейер.
+- **#732 (тесты и проверка Node 24/npm 12)**: починены все 42 падающих теста, восстановлены 3 пустых тестовых файла (`test_batch7_ui.mjs`, `test_invariants.mjs`, `test_dsh_040a1.mjs`), добавлена поддержка JSON-формата `npm 12` в `scripts/kit/check.mjs`, добавлен сквозной набор проверок `test/test_v052_audit_fixes.mjs`.
+- **GH #61 (структурированный экспорт диалога в GFM Markdown)**: `ExportMarkdownButton` переведён с `innerText` на новый DOM-сериализатор `domToMarkdown()` (`lib/core/session.js` + `lib/ui/markdown-export.js`), сохраняющий заголовки, вложенные списки, GFM-таблицы, блоки кода с языком и отделённые необрезанные блоки рассуждений.
+
+### Поддержка DSH `0.4.0-rc.2` и переводы (`#798`–`#808`)
+- Подтверждена полная совместимость с `@deepseek-ai/dsh@0.4.0-rc.2` (`dshReleases["0.4.0-rc.2"] = "compatible"`), 0 непереведённых ключей ядра.
+- Добавлены **144** новых перевода плагинов: `dsh-github-ops` (+55, `#799`–`#804`), `dsh-key-rotation` (+38, `#805`, `#808`), `settings.opencode` (+20, `#807`), `config-manager-sync` (+13), `settings.ollama` (+11, `#806`), `dsh-market` (+7). Закрыт устаревший отчёт `#798`.
+- Итоговое покрытие: **30,860** ключей UI (**6,523** ядро + **24,337** плагины, **92** плагинов), **100.0%**, 0 CJK, 0 ошибок плейсхолдеров.
+
 ## 0.5.1 (2026-12-28)
 
 ### Added
